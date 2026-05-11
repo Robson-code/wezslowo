@@ -1,0 +1,189 @@
+/* Prosty i estetyczny wygląd strony */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #daebf9;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+#current-date {
+  font-size: 16px;
+  font-weight: 500;
+  color: #6a8ba3;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  margin-top: 60px;
+}
+
+h1 {
+  color: #cda871;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 18px;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+/* Główny przycisk */
+button {
+  padding: 20px 40px;
+  font-size: 20px;
+  cursor: pointer;
+  background-color: #cda871;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #b5925c;
+}
+
+button:disabled {
+  background-color: #d1dce5;
+  color: #999;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* Przycisk mini kazania */
+#sermon-btn {
+  margin-top: 30px;
+  padding: 12px 25px;
+  font-size: 16px;
+  background-color: #6a8ba3;
+  display: none; /* Domyślnie ukryty */
+  border-radius: 8px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#sermon-btn:hover {
+  background-color: #55748c;
+}
+
+.quote-wrapper {
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.visible {
+  opacity: 1 !important;
+}
+
+#quote-container {
+  margin-top: 40px;
+  font-size: 26px;
+  font-style: italic;
+  max-width: 700px;
+  color: #333;
+  line-height: 1.5;
+}
+
+#reference {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #cda871;
+}
+
+/* Style dla rozwijanego kazania */
+.sermon-wrapper {
+  font-size: 18px;
+  max-width: 600px;
+  color: #555;
+  line-height: 1.6;
+  opacity: 0;
+  max-height: 0; /* Punkt startowy do animacji */
+  overflow: hidden;
+  transition: all 0.8s ease-in-out;
+  background-color: white;
+  border-radius: 10px;
+  padding: 0 20px;
+}
+
+/* Klasa dodawana w JavaScript, gdy rozwiniemy tekst */
+.sermon-visible {
+  opacity: 1;
+  max-height: 500px; /* Zapas miejsca na tekst */
+  margin-top: 25px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.footer {
+  font-size: 12px;
+  color: #aaa;
+  padding-bottom: 10px;
+}
+
+/* --- TRYB NOCNY --- */
+body.dark-mode {
+  background-color: #15202b; /* Głęboki, elegancki granat */
+  color: #eaf3fa;
+}
+
+body.dark-mode h1 {
+  color: #e5c494; /* Nieco jaśniejszy złoty, żeby lepiej świecił w ciemności */
+}
+
+/* Zmieniamy kolory tekstów na jasne */
+body.dark-mode .subtitle,
+body.dark-mode #quote-container,
+body.dark-mode .footer {
+  color: #b0c4de;
+}
+
+body.dark-mode #current-date {
+  color: #8da9c4;
+}
+
+/* Ciemne tło dla rozwijanego kazania */
+body.dark-mode .sermon-wrapper {
+  background-color: #1e2d3d;
+  color: #d1dce5;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Opcjonalnie: lekko ściemniamy Twojego gołębia, żeby nie raził po oczach */
+body.dark-mode #symbol-icon img {
+  filter: brightness(0.85);
+}

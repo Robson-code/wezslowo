@@ -1,0 +1,39 @@
+  <!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Słowo Boga na dziś</title>
+    
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="top-bar">
+      <div id="current-date"></div>
+      <div id="symbol-icon">
+        <img src="pigeon.png" alt="Symbol" width="60" />
+      </div>
+    </div>
+
+    <div class="main-content">
+      <h1>Słowo na dziś</h1>
+      <p class="subtitle" id="intro-text">Trwa ładowanie Słowa...</p>
+
+      <button id="draw-btn" disabled>Weź Słowo na dziś</button>
+
+      <div class="quote-wrapper" id="quote-wrapper">
+        <div id="quote-container"></div>
+        <div id="reference"></div>
+        
+        <button id="sermon-btn">Przeczytaj mini kazanie</button>
+        <div id="sermon-container" class="sermon-wrapper"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Cytaty pochodzą z Biblii Tysiąclecia (Wydawnictwo Pallottinum)
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
